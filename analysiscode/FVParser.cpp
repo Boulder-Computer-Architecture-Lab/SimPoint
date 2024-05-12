@@ -79,6 +79,7 @@
 #include "FVParser.h"
 #include "Utilities.h"
 #include <string>
+#include <stdlib.h>
 
 // take care of a difference between G++ 2.96 and 3.x
 #if (__GNUC__ >= 3)
@@ -98,8 +99,8 @@ FVParser::FVParser(FILE *input_file) {
 
 bool FVParser::nextLine(list<FVParserToken> *result) {
     string line;
-    const int BUF_SIZE = 1024 * 1024;
-    char buffer[BUF_SIZE];
+    const int BUF_SIZE = 4096 * 4096;
+    char* buffer = (char*) calloc(BUF_SIZE, sizeof(char));
     buffer[0] = '\0';
     do {
         fgets(buffer, BUF_SIZE, input);
